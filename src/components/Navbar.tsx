@@ -4,18 +4,23 @@ import { AuraButton } from './AuraButton';
 
 export function Navbar() {
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#050505]/70 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" className="font-mono text-sm font-bold tracking-wider text-white">
-          HOSHI<span className="text-neutral-500">.DEV</span>
+    <nav className="site-nav" aria-label="Main navigation">
+      <div className="site-nav-inner">
+        <a href="#top" className="brand-mark" aria-label="Hoshi portfolio home">
+          HOSHI<span>.DEV</span>
         </a>
-        <div className="flex items-center gap-6 text-xs font-medium text-neutral-400">
-          <a href="#work" className="transition hover:text-white">Work</a>
-          <a href="#stack" className="transition hover:text-white">Stack</a>
+
+        <div className="site-nav-links">
+          <a href="#work" className="site-nav-link">
+            Work
+          </a>
+          <a href="#stack" className="site-nav-link">
+            Stack
+          </a>
           <AuraButton
             href={PROFILE.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             size="sm"
             variant="outline"
             startIcon={<IconBrandGithub stroke={1.8} />}
