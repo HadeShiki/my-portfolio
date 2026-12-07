@@ -116,13 +116,17 @@ a {
 
 .hero-scene {
   position: absolute;
-  z-index: -2;
+  z-index: 0;
   inset: 0;
+  background-image: url("/blackhole.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .hero-shade {
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   inset: 0;
   background:
     linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.94) 27%, rgba(0, 0, 0, 0.5) 55%, transparent 100%),
@@ -131,6 +135,8 @@ a {
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 2;
   width: min(100%, 590px);
   padding-block: 4rem 6rem;
   animation: hero-arrival 850ms var(--ease-out) both;

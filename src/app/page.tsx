@@ -1,6 +1,5 @@
 import { IconArrowDownRight, IconMail } from '@tabler/icons-react';
 import { AuraButton } from '@/components/AuraButton';
-import { BlackHoleScene } from '@/components/BlackHoleScene';
 import { Navbar } from '@/components/Navbar';
 import { ProjectFilter } from '@/components/ProjectFilter';
 import { TechStackGroup } from '@/components/TechStackGroup';
@@ -24,7 +23,7 @@ export default async function Home() {
 
       <main className="portfolio-main">
         <section id="top" className="hero-section">
-          <BlackHoleScene />
+          <div className="hero-scene" aria-hidden="true" />
           <div className="hero-shade" aria-hidden="true" />
 
           <div className="hero-copy">
@@ -79,8 +78,8 @@ export default async function Home() {
       <footer className="site-footer">
         <div className="site-footer-inner">
           <p>
-            © {new Date().getFullYear()} {PROFILE.name} · Built with Next.js,
-            Bun &amp; Three.js
+            © {new Date().getFullYear()} {PROFILE.name} · Built with Next.js
+            &amp; Bun
           </p>
           <div className="site-footer-links">
             <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
