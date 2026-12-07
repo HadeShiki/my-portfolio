@@ -1,0 +1,221 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 180ms ease;
+}
+
+.aura,
+.glowBase,
+.glowHover,
+.face {
+  position: absolute;
+  pointer-events: none;
+}
+
+.aura {
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    #777 24%,
+    #f5f5f5 50%,
+    #444 76%,
+    #fff 100%
+  );
+  background-size: 200% 100%;
+  opacity: 0.58;
+  animation: iridescent 8s linear infinite;
+  transition: opacity 300ms ease-in-out;
+}
+
+.glowBase,
+.glowHover {
+  z-index: -1;
+  inset: -7px -10px -9px;
+  border-radius: 14px;
+  transition: opacity 650ms ease-in-out;
+}
+
+.glowBase {
+  background: radial-gradient(
+    15% 50% at 50% 100%,
+    rgba(255, 255, 255, 0.9) 0%,
+    transparent 100%
+  );
+  filter: blur(15px);
+  opacity: 0.42;
+}
+
+.glowHover {
+  background: radial-gradient(
+    60% 50% at 50% 100%,
+    rgba(255, 255, 255, 0.95) 0%,
+    transparent 100%
+  );
+  filter: blur(18px);
+  opacity: 0;
+}
+
+.face {
+  z-index: 1;
+  inset: 1px;
+  border-radius: 7px;
+  transition: background-color 180ms ease-out;
+}
+
+.solid {
+  color: #050505;
+}
+
+.outline {
+  color: #f5f5f5;
+}
+
+.solid .face,
+.selected .face {
+  background: #f5f5f5;
+}
+
+.outline .face {
+  background: #050505;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sm {
+  min-height: 2.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+.md {
+  min-height: 3.125rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+.icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.selected {
+  color: #080808;
+}
+
+.selected .aura {
+  opacity: 0.9;
+}
+
+.selected .glowBase {
+  opacity: 0.55;
+}
+
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  .button:not(:disabled):hover .aura {
+    opacity: 1;
+  }
+
+  .button:not(:disabled):hover .glowBase {
+    opacity: 0;
+  }
+
+  .button:not(:disabled):hover .glowHover {
+    opacity: 0.9;
+  }
+}
+
+.button:focus-visible .aura {
+  opacity: 1;
+}
+
+.button:focus-visible .glowBase {
+  opacity: 0;
+}
+
+.button:focus-visible .glowHover {
+  opacity: 0.9;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+@keyframes iridescent {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .aura,
+  .glowBase,
+  .glowHover {
+    transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .aura {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  .button:not(:disabled):hover .glowHover,
+  .button:focus-visible .glowHover {
+    opacity: 0.7;
+  }
+}

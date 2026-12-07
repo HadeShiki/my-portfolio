@@ -1,26 +1,198 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --void: #000000;
+  background-color: var(--void);
+  --starlight: #f5f5f5;
+  --horizon-amber: rgba(255, 190, 132, 0.34);
+  --horizon-cyan: rgba(113, 224, 255, 0.24);
+  --ease-horizon: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--void);
+    color: var(--starlight);
+    scrollbar-color: #555 #080808;
+    scrollbar-width: thin;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    min-height: 100vh;
+    background-color: var(--void);
+    color: var(--starlight);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #f5f5f5;
+    color: #050505;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5c99f;
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.blackhole-scene {
+  isolation: isolate;
+}
+
+.blackhole-orbit {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 0 38px rgba(255, 174, 106, 0.08));
+}
+
+.blackhole-orbit::before,
+.blackhole-orbit::after {
+  position: absolute;
+  z-index: 2;
+  inset: 9%;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.blackhole-orbit::before {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform: rotate(-24deg) scaleX(1.28);
+  animation: orbit-breathe 8s ease-in-out infinite alternate;
+}
+
+.blackhole-orbit::after {
+  inset: 5%;
+  background: conic-gradient(
+    from 35deg,
+    transparent 0deg 258deg,
+    var(--horizon-amber) 286deg,
+    var(--horizon-cyan) 308deg,
+    transparent 334deg 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  transform: rotate(-24deg) scaleX(1.28);
+  animation: lensing-orbit 42s linear infinite;
+}
+
+.blackhole-core {
+  z-index: 1;
+  transform-origin: center;
+  animation: blackhole-drift 76s linear infinite;
+  will-change: transform;
+}
+
+.blackhole-horizon {
+  background-image:
+    radial-gradient(ellipse at center, transparent 12%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.28), transparent 34%, transparent 60%, #000000 100%);
+}
+
+.hero-stage {
+  animation: horizon-arrival 900ms var(--ease-horizon) both;
+}
+
+.glass-panel {
+  background: rgba(15, 15, 18, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 240ms var(--ease-horizon),
+    border-color 240ms var(--ease-horizon),
+    box-shadow 240ms var(--ease-horizon),
+    color 180ms ease-out;
+}
+
+.glass-panel:hover {
+  background: rgba(24, 24, 28, 0.6);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.04);
+}
+
+@keyframes blackhole-drift {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes lensing-orbit {
+  from {
+    transform: rotate(-24deg) scaleX(1.28);
+  }
+  to {
+    transform: rotate(336deg) scaleX(1.28);
+  }
+}
+
+@keyframes orbit-breathe {
+  from {
+    opacity: 0.38;
+    transform: rotate(-26deg) scaleX(1.25) scaleY(0.98);
+  }
+  to {
+    opacity: 0.8;
+    transform: rotate(-22deg) scaleX(1.3) scaleY(1.02);
+  }
+}
+
+@keyframes horizon-arrival {
+  from {
+    filter: blur(7px);
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .blackhole-orbit {
+    opacity: 0.3;
+  }
+
+  .blackhole-orbit::before,
+  .blackhole-orbit::after {
+    inset: 12%;
+  }
+
+  .hero-stage {
+    min-height: 70svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .blackhole-core,
+  .blackhole-orbit::before,
+  .blackhole-orbit::after,
+  .hero-stage {
+    animation: none;
+    will-change: auto;
+  }
+
+  .blackhole-core {
+    transform: rotate(-8deg);
+  }
+
+  .blackhole-orbit::after {
+    opacity: 0.65;
+  }
+
+  .glass-panel {
+    transition: none;
+  }
 }
