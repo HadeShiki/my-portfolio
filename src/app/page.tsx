@@ -15,6 +15,9 @@ const TECH_STACK = [
   { category: 'Architecture', items: ['Tailwind CSS'] },
 ];
 
+const PUBLIC_ASSET_BASE_PATH =
+  process.env.NODE_ENV === 'production' ? '/my-portfolio' : '';
+
 export default async function Home() {
   const projectCollection = await getProjects();
 
@@ -25,7 +28,13 @@ export default async function Home() {
 
       <main className="portfolio-main">
         <section id="top" className="hero-section">
-          <div className="hero-scene" aria-hidden="true" />
+          <div
+            className="hero-scene"
+            style={{
+              backgroundImage: `url("${PUBLIC_ASSET_BASE_PATH}/blackhole.jpg")`,
+            }}
+            aria-hidden="true"
+          />
           <div className="hero-shade" aria-hidden="true" />
 
           <div className="hero-copy">

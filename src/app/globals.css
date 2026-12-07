@@ -135,7 +135,6 @@ a {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-image: url("/blackhole.jpg");
   background-position: 72% center;
   background-repeat: no-repeat;
   background-size: cover;
