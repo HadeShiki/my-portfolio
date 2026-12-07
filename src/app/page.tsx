@@ -2,6 +2,7 @@ import { IconArrowDownRight, IconMail } from '@tabler/icons-react';
 import { AuraButton } from '@/components/AuraButton';
 import { Navbar } from '@/components/Navbar';
 import { ProjectFilter } from '@/components/ProjectFilter';
+import { ScrollMotion } from '@/components/ScrollMotion';
 import { TechStackGroup } from '@/components/TechStackGroup';
 import { PROFILE, getProjects } from '@/data/portfolio';
 
@@ -20,6 +21,7 @@ export default async function Home() {
   return (
     <div className="site-shell">
       <Navbar />
+      <ScrollMotion />
 
       <main className="portfolio-main">
         <section id="top" className="hero-section">
@@ -55,7 +57,7 @@ export default async function Home() {
         </section>
 
         <section id="stack" className="portfolio-section">
-          <div className="section-heading">
+          <div className="section-heading" data-scroll-reveal>
             <h2>Technical stack</h2>
             <p>Languages, frameworks, and tools used across my work.</p>
           </div>
@@ -67,7 +69,7 @@ export default async function Home() {
         </section>
 
         <section id="work" className="portfolio-section">
-          <div className="section-heading">
+          <div className="section-heading" data-scroll-reveal>
             <h2>Selected work</h2>
             <p>Open-source repositories from GitHub.</p>
           </div>
