@@ -5,7 +5,7 @@ import { TechBadge } from './TechBadge';
 import styles from './ProjectCard.module.css';
 
 export function ProjectCard({ project }: { project: Project }) {
-  const pointerTilt = usePointerTilt(8);
+  const pointerTilt = usePointerTilt(6);
 
   return (
     <a

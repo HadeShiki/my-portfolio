@@ -3,10 +3,17 @@
 @theme inline {
   --font-display: var(--font-oxanium);
   --font-sans: var(--font-manrope);
+  --spacing-gutter: var(--layout-gutter);
+  --spacing-section: var(--layout-section-space);
+  --container-portfolio: var(--layout-content-width);
 }
 
 :root {
   color-scheme: dark;
+  --layout-gutter: clamp(1rem, 4vw, 3rem);
+  --layout-section-space: clamp(3.5rem, 8vw, 7rem);
+  --layout-content-width: 80rem;
+  --nav-block-size: clamp(4.25rem, 5.25vw, 4.75rem);
   --color-black: #000;
   --color-surface: #070707;
   --color-border: #292929;
@@ -69,16 +76,19 @@ a {
 .site-nav-inner,
 .portfolio-main,
 .site-footer-inner {
-  width: min(100% - 3rem, 1280px);
+  width: min(
+    calc(100% - var(--layout-gutter) - var(--layout-gutter)),
+    var(--layout-content-width)
+  );
   margin-inline: auto;
 }
 
 .site-nav-inner {
   display: flex;
-  min-height: 76px;
+  min-height: var(--nav-block-size);
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: clamp(1rem, 2.4vw, 2rem);
 }
 
 .brand-mark {
@@ -96,9 +106,9 @@ a {
 .site-nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2.25rem);
+  gap: clamp(0.65rem, 2.4vw, 2.25rem);
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: clamp(0.8125rem, 0.95vw, 0.875rem);
   font-weight: 500;
 }
 
@@ -115,7 +125,7 @@ a {
 .hero-section {
   position: relative;
   display: flex;
-  min-height: clamp(640px, calc(100svh - 76px), 900px);
+  min-height: clamp(32rem, calc(100svh - var(--nav-block-size)), 56.25rem);
   align-items: center;
   overflow: hidden;
   isolation: isolate;
@@ -126,9 +136,10 @@ a {
   z-index: 0;
   inset: 0;
   background-image: url("/blackhole.jpg");
-  background-position: center;
+  background-position: 72% center;
   background-repeat: no-repeat;
   background-size: cover;
+  filter: grayscale(1);
   transform-origin: center;
   animation: hero-scene-drift 20s cubic-bezier(0.77, 0, 0.175, 1) infinite;
 }
@@ -138,7 +149,7 @@ a {
   z-index: 1;
   inset: 0;
   background:
-    linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.94) 27%, rgba(0, 0, 0, 0.5) 55%, transparent 100%),
+    linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.96) 35%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.12) 76%, transparent 100%),
     linear-gradient(0deg, #000 0%, transparent 32%, transparent 82%, rgba(0, 0, 0, 0.26) 100%);
   pointer-events: none;
 }
@@ -146,15 +157,15 @@ a {
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: min(100%, 590px);
-  padding-block: 4rem 6rem;
+  width: min(100%, 38rem);
+  padding-block: clamp(3rem, 7vh, 4rem) clamp(3.5rem, 8vh, 6rem);
 }
 
 .hero-title {
   --hero-rise: 14px;
   margin: 0;
   font-family: var(--font-oxanium), sans-serif;
-  font-size: clamp(5rem, 12vw, 9.75rem);
+  font-size: clamp(4rem, 10.8vw, 9.75rem);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 0.9;
@@ -164,9 +175,9 @@ a {
 
 .hero-role {
   --hero-rise: 8px;
-  margin: 1.5rem 0 0;
+  margin: clamp(1rem, 2.2vw, 1.5rem) 0 0;
   color: #e2e2e2;
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-size: clamp(1.0625rem, calc(1rem + 0.45vw), 1.375rem);
   font-weight: 500;
   line-height: 1.4;
   text-wrap: balance;
@@ -176,7 +187,7 @@ a {
 .hero-bio {
   --hero-rise: 8px;
   max-width: 48ch;
-  margin: 1rem 0 0;
+  margin: clamp(0.75rem, 1.5vw, 1rem) 0 0;
   color: var(--color-muted);
   font-size: 1rem;
   line-height: 1.75;
@@ -187,10 +198,10 @@ a {
 .hero-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: 1.75rem;
+  gap: clamp(0.5rem, 1vw, 0.65rem);
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
   color: #dedede;
-  font-size: 0.875rem;
+  font-size: clamp(0.8125rem, 0.95vw, 0.875rem);
   animation: hero-text-fade 400ms ease-out 180ms both;
 }
 
@@ -208,23 +219,23 @@ a {
   --hero-rise: 6px;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: clamp(0.75rem, 2vw, 1rem);
+  margin-top: clamp(1.5rem, 3vw, 2rem);
   animation: hero-text-arrival 460ms var(--ease-out) 220ms both;
 }
 
 .portfolio-section {
-  padding-block: clamp(5rem, 10vw, 8rem);
+  padding-block: var(--layout-section-space);
   border-top: 1px solid #1e1e1e;
-  scroll-margin-top: 76px;
+  scroll-margin-top: var(--nav-block-size);
 }
 
 .section-heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 2.5rem;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5vw, 0.75rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
 }
 
 .section-heading[data-scroll-reveal] {
@@ -244,7 +255,7 @@ a {
 .section-heading h2 {
   margin: 0;
   font-family: var(--font-oxanium), sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -252,33 +263,75 @@ a {
 }
 
 .section-heading p {
-  max-width: 48ch;
+  max-width: 52ch;
   margin: 0;
   color: var(--color-muted);
   font-size: 0.9375rem;
   line-height: 1.7;
-  text-align: right;
+  text-align: left;
   text-wrap: pretty;
 }
 
 .tech-stack-grid {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: clamp(0.375rem, 0.8vw, 0.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.project-notice {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+}
+
+.project-empty {
+  display: flex;
+  min-height: clamp(7rem, 12vw, 9rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 2rem);
+  border-block: 1px solid var(--color-border);
+  padding-block: clamp(1.5rem, 4vw, 2rem);
+}
+
+.project-empty-content {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--color-muted);
+}
+
+.project-empty-content p {
+  margin: 0;
+  font-size: 0.9375rem;
 }
 
 .site-footer {
   border-top: 1px solid #1e1e1e;
   color: #a7a7a7;
-  font-size: 0.8125rem;
+  font-size: clamp(0.75rem, 0.9vw, 0.8125rem);
 }
 
 .site-footer-inner {
   display: flex;
-  min-height: 104px;
+  min-height: clamp(5rem, 8vw, 6.5rem);
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(1rem, 3vw, 1.5rem);
 }
 
 .site-footer p {
@@ -288,7 +341,7 @@ a {
 .site-footer-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .site-footer-links a {
@@ -350,29 +403,22 @@ a {
 }
 
 @media (max-width: 760px) {
-  .site-nav-inner,
-  .portfolio-main,
-  .site-footer-inner {
-    width: min(100% - 2rem, 1280px);
-  }
-
   .site-nav-inner {
-    min-height: 68px;
-    gap: 1rem;
+    gap: clamp(0.5rem, 2vw, 1rem);
   }
 
   .site-nav-links {
-    gap: 0.875rem;
-    font-size: 0.8125rem;
+    gap: clamp(0.5rem, 2.2vw, 0.875rem);
+    font-size: clamp(0.75rem, 1.7vw, 0.8125rem);
   }
 
   .hero-section {
-    min-height: clamp(650px, calc(100svh - 68px), 820px);
     align-items: start;
   }
 
   .hero-scene {
-    inset: 22% -12% 0;
+    inset: 48% -12% 0;
+    background-position: 65% center;
   }
 
   .hero-shade {
@@ -382,31 +428,23 @@ a {
   }
 
   .hero-copy {
-    padding-block: clamp(4.5rem, 14vh, 7rem) 4rem;
+    padding-block: clamp(3rem, 11svh, 6rem) clamp(2rem, 6svh, 3.5rem);
   }
 
   .hero-title {
-    font-size: clamp(4.75rem, 19vw, 7rem);
+    font-size: clamp(3.75rem, 16vw, 5rem);
   }
 
-  .tech-stack-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-heading {
-    align-items: start;
+  .project-empty {
+    align-items: flex-start;
     flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .section-heading p {
-    text-align: left;
+    gap: 1.5rem;
   }
 }
 
 @media (max-width: 480px) {
   .site-nav-links {
-    gap: 0.65rem;
+    gap: clamp(0.5rem, 2.5vw, 0.65rem);
   }
 
   .site-nav-links > a:not(.site-nav-link) {
@@ -417,15 +455,11 @@ a {
     max-width: 24ch;
   }
 
-  .hero-actions {
-    gap: 0.75rem;
-  }
-
   .site-footer-inner {
     align-items: flex-start;
     flex-direction: column;
     justify-content: center;
-    padding-block: 1.5rem;
+    padding-block: clamp(1.25rem, 5vw, 1.5rem);
   }
 }
 

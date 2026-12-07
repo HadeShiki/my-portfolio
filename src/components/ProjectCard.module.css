@@ -5,39 +5,66 @@
   --pointer-y: 50%;
   position: relative;
   isolation: isolate;
-  display: flex;
-  min-height: 232px;
-  flex-direction: column;
-  padding: 1.5rem;
+  display: grid;
+  grid-template-areas:
+    "heading"
+    "description"
+    "technologies";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 1.15rem;
+  min-height: 17rem;
+  padding: clamp(1.25rem, 2.4vw, 1.8rem);
   overflow: hidden;
-  border: 1px solid #282828;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #0b0b0b, #030303);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.875rem;
+  background: #050505;
   color: inherit;
   text-decoration: none;
-  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
   transition:
-    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease,
+    background-color 280ms ease,
+    box-shadow 360ms ease;
 }
 
 .card::before {
   position: absolute;
   z-index: 0;
   inset: 0;
-  border-radius: inherit;
   background: radial-gradient(
-    320px circle at var(--pointer-x) var(--pointer-y),
-    rgba(255, 255, 255, 0.16),
-    transparent 76%
+    26rem circle at var(--pointer-x) var(--pointer-y),
+    rgba(255, 255, 255, 0.095),
+    transparent 72%
   );
   content: "";
   opacity: 0;
   pointer-events: none;
-  transition: opacity 180ms ease-out;
+  transition: opacity 320ms ease;
+}
+
+.card::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0.5rem 1.25rem auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.72),
+    transparent
+  );
+  content: "";
+  opacity: 0.25;
+  pointer-events: none;
+  transform: scaleX(0.24);
+  transform-origin: left;
+  transition:
+    opacity 360ms ease,
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .heading,
@@ -46,32 +73,38 @@
   position: relative;
   z-index: 1;
   transform-style: preserve-3d;
+  transition:
+    color 280ms ease,
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .heading {
+  grid-area: heading;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  transform: translateZ(24px);
+  transform: translateZ(28px);
 }
 
 .title {
   min-width: 0;
+  margin: 0;
   overflow-wrap: anywhere;
-  color: #fff;
+  color: #f5f5f5;
   font-family: var(--font-oxanium), sans-serif;
-  font-size: 1.125rem;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
   font-weight: 600;
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .meta {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.65rem;
-  color: rgba(255, 255, 255, 0.78);
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .stars {
@@ -82,31 +115,33 @@
   font-variant-numeric: tabular-nums;
 }
 
+.stars svg,
 .arrow {
-  color: rgba(255, 255, 255, 0.62);
   transition:
-    color 180ms ease-out,
-    transform 180ms ease-out;
+    color 220ms ease,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .description {
   display: -webkit-box;
-  flex: 1;
-  margin: 1rem 0 1.5rem;
+  grid-area: description;
+  margin: 0;
   overflow: hidden;
-  color: #b9b9b9;
+  color: #a9a9a9;
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.7;
   overflow-wrap: anywhere;
+  transform: translateZ(16px);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
 
 .technologies {
+  grid-area: technologies;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  transform: translateZ(12px);
+  transform: translateZ(22px);
 }
 
 .card:focus-visible {
@@ -115,49 +150,100 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    border-color: #858585;
+  .card:hover,
+  .card:focus-visible {
+    border-color: rgba(255, 255, 255, 0.48);
+    background-color: #090909;
     box-shadow:
-      0 22px 48px rgba(0, 0, 0, 0.44),
-      0 0 24px rgba(255, 255, 255, 0.08);
-    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
-      translateY(-4px) scale(1.015);
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px rgba(255, 255, 255, 0.05);
+    transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+      translate3d(0, -4px, 0);
   }
 
-  .card[data-tilting='true'] {
+  .card[data-tilting="true"] {
     transition:
-      border-color 220ms ease,
-      box-shadow 220ms ease;
+      border-color 280ms ease,
+      background-color 280ms ease,
+      box-shadow 360ms ease;
   }
 
-  .card:hover::before {
+  .card:hover::before,
+  .card:focus-visible::before {
     opacity: 1;
   }
 
-  .card:hover .arrow {
+  .card:hover::after,
+  .card:focus-visible::after {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+
+  .card:hover .heading,
+  .card:focus-visible .heading {
+    transform: translate3d(0, -2px, 32px);
+  }
+
+  .card:hover .description,
+  .card:focus-visible .description {
+    color: #dedede;
+    transform: translate3d(0, 0, 20px);
+  }
+
+  .card:hover .technologies,
+  .card:focus-visible .technologies {
+    transform: translate3d(0, -1px, 26px);
+  }
+
+  .card:hover .stars svg,
+  .card:focus-visible .stars svg {
     color: #fff;
-    transform: translate3d(2px, -2px, 30px);
+    transform: rotate(12deg) scale(1.08);
+  }
+
+  .card:hover .arrow,
+  .card:focus-visible .arrow {
+    color: #fff;
+    transform: translate3d(3px, -3px, 34px);
   }
 }
 
 @media (max-width: 640px) {
   .card {
-    min-height: 216px;
-    padding: 1.25rem;
+    min-height: 15rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .card::after,
+  .heading,
+  .description,
+  .technologies,
+  .stars svg,
+  .arrow {
+    transition: none;
+  }
+
   .card {
     transform: none;
-    transition: none;
   }
 
-  .card:hover {
+  .card:hover,
+  .card:focus-visible {
     transform: none;
   }
 
-  .card::before {
-    transition: none;
+  .heading,
+  .description,
+  .technologies,
+  .card:hover .heading,
+  .card:focus-visible .heading,
+  .card:hover .description,
+  .card:focus-visible .description,
+  .card:hover .technologies,
+  .card:focus-visible .technologies {
+    transform: none;
   }
 }

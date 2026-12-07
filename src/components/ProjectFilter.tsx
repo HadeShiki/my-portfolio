@@ -3,11 +3,17 @@
 import { useState, useMemo } from 'react';
 import { IconArrowUpRight, IconBrandGithub } from '@tabler/icons-react';
 import { PROFILE } from '@/data/portfolio';
-import type { Project } from '@/data/portfolio';
+import type { Project, ProjectCollection } from '@/data/portfolio';
 import { AuraButton } from './AuraButton';
 import { ProjectCard } from './ProjectCard';
 
-export function ProjectFilter({ projects }: { projects: Project[] }) {
+export function ProjectFilter({
+  projects,
+  source,
+}: {
+  projects: Project[];
+  source: ProjectCollection['source'];
+}) {
   const [selectedTech, setSelectedTech] = useState<string>('All');
 
   const allTechs = useMemo(() => {
@@ -23,9 +29,16 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
 
   return (
     <div>
+      {source === 'fallback' && (
+        <p className="project-notice" role="status">
+          Live project data is temporarily unavailable. Showing the saved
+          repository list.
+        </p>
+      )}
+
       {projects.length > 0 && (
         <div
-          className="mb-8 flex flex-wrap justify-center gap-2"
+          className="project-filters"
           role="group"
           aria-label="Filter projects by technology"
         >
@@ -44,19 +57,16 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
       )}
 
       {filteredProjects.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="project-list">
           {filteredProjects.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
         </div>
       ) : (
-        <div
-          className="flex min-h-56 flex-col items-center justify-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-10 text-center"
-          role="status"
-        >
-          <div className="flex flex-col items-center gap-3 text-neutral-300">
+        <div className="project-empty" role="status">
+          <div className="project-empty-content">
             <IconBrandGithub size={24} stroke={1.6} aria-hidden="true" />
-            <p className="text-sm">
+            <p>
               {projects.length > 0
                 ? `No projects use ${selectedTech}.`
                 : 'No public repositories are available right now.'}

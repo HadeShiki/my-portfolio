@@ -1,4 +1,4 @@
-import { IconArrowDownRight, IconMail } from '@tabler/icons-react';
+import { IconArrowDownRight } from '@tabler/icons-react';
 import { AuraButton } from '@/components/AuraButton';
 import { Navbar } from '@/components/Navbar';
 import { ProjectFilter } from '@/components/ProjectFilter';
@@ -16,7 +16,7 @@ const TECH_STACK = [
 ];
 
 export default async function Home() {
-  const projects = await getProjects();
+  const projectCollection = await getProjects();
 
   return (
     <div className="site-shell">
@@ -45,13 +45,6 @@ export default async function Home() {
               >
                 Explore repositories
               </AuraButton>
-              <AuraButton
-                href={PROFILE.email}
-                variant="outline"
-                startIcon={<IconMail stroke={1.8} />}
-              >
-                Get in touch
-              </AuraButton>
             </div>
           </div>
         </section>
@@ -73,7 +66,10 @@ export default async function Home() {
             <h2>Selected work</h2>
             <p>Open-source repositories from GitHub.</p>
           </div>
-          <ProjectFilter projects={projects} />
+          <ProjectFilter
+            projects={projectCollection.projects}
+            source={projectCollection.source}
+          />
         </section>
       </main>
 
@@ -87,7 +83,6 @@ export default async function Home() {
             <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <a href={PROFILE.email}>Email</a>
           </div>
         </div>
       </footer>
