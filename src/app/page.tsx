@@ -31,7 +31,7 @@ export default async function Home() {
           <div
             className="hero-scene"
             style={{
-              backgroundImage: `url("${PUBLIC_ASSET_BASE_PATH}/blackhole.jpg")`,
+              backgroundImage: `url("${PUBLIC_ASSET_BASE_PATH}/blackhole.webp")`,
             }}
             aria-hidden="true"
           />
